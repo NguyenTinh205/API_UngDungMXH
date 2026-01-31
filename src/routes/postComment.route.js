@@ -1,0 +1,10 @@
+const express = require("express");
+const router = express.Router();
+const postCommentsController = require("../controllers/postComments.controller");
+const decodeAccessToken = require("../middlewares/auth.middleware");
+router.post("/posts/:postId/comments", decodeAccessToken,postCommentsController.commentPost);
+router.post("/posts/:postId/comments/:commentId/reply", decodeAccessToken,postCommentsController.replyComment);
+router.get("/posts/:postId/comments", decodeAccessToken,postCommentsController.getParentComments);
+router.get("/posts/:postId/comments/:commentId/replies", decodeAccessToken,postCommentsController.getReplyComment);
+router.delete("/comments/:commentId",decodeAccessToken,postCommentsController.deleteComment);
+module.exports = router;

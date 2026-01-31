@@ -1,0 +1,13 @@
+const express = require("express");
+const router = express.Router();
+const usersController = require("../controllers/users.controller");
+const decodeAccessToken = require("../middlewares/auth.middleware");
+router.patch("/users/updateProfile", decodeAccessToken, usersController.updateProfile);
+router.get("/users/:id/getProfile", decodeAccessToken, usersController.getProfile);
+router.get("/users/:id/getPostsProfile", decodeAccessToken, usersController.getPostsProfile);
+router.get("/users/:id/following",decodeAccessToken,usersController.getFollowing);
+router.get("/users/:id/followers",decodeAccessToken,usersController.getFollowers);
+router.get("/users/search",decodeAccessToken,usersController.findUserByUsername);
+router.get("/users/:id/getUserDetails",decodeAccessToken,usersController.getUserDetails);
+router.get("/users/getUsersOnline",decodeAccessToken,usersController.getUsersOnline);
+module.exports = router;

@@ -1,0 +1,13 @@
+const express = require("express");
+const router = express.Router();
+const postsController = require("../controllers/posts.controller");
+const decodeAccessToken = require("../middlewares/auth.middleware");
+router.post("/posts/createPost", decodeAccessToken, postsController.createPost);
+router.post("/posts/:postId/sharePost", decodeAccessToken, postsController.sharePost);
+router.get("/posts/getPostFeed", decodeAccessToken, postsController.getPostFeed);
+router.get("/posts/getPostSave", decodeAccessToken, postsController.getPostSave);
+router.delete("/posts/:postId/delete", decodeAccessToken, postsController.deletePost);
+router.patch("/posts/:postId/privacy", decodeAccessToken, postsController.updatePostPrivacy);
+router.get("/posts/search", decodeAccessToken, postsController.searchPosts);
+router.get("/posts/:postId", decodeAccessToken, postsController.getPostById);
+module.exports = router;

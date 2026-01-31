@@ -1,0 +1,16 @@
+const express = require("express");
+const router = express.Router();
+const authController = require("../controllers/auth.controller");
+const validateLogin = require("../middlewares/validateLogin");
+const validateRegister = require("../middlewares/validateRegister");
+router.post("/auth/login", validateLogin, authController.login);
+router.post("/auth/checkEmail", authController.checkEmail);
+router.post("/auth/register", validateRegister, authController.register);
+router.post("/auth/sendOtp", authController.sendOtpToRegister);
+router.post("/auth/verifyOtp", authController.verifyOtp);
+router.post("/auth/checkRefreshToken", authController.checkRefreshToken);
+router.post("/auth/logout", authController.logout);
+router.post("/auth/revokeRefreshToken", authController.revokeRefreshToken);
+router.post("/auth/sendOtpToResetPassword", authController.sendOtpToResetPassword);
+router.post("/auth/resetPassword", authController.resetPassword);
+module.exports = router;
